@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>伸学クエスト</title>
+<style>
+html,body{margin:0;height:100%;background:#FBF7EF;color:#2B3A55;font:17px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+#ld{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+#ld h1{font-size:22px;margin:0 0 14px;letter-spacing:.04em}
+.sp{width:44px;height:44px;border-radius:50%;border:5px solid #E6DFD2;border-top-color:#D9822B;animation:r 1s linear infinite;margin:6px auto 12px}
+@keyframes r{to{transform:rotate(360deg)}}
+#note{color:#5A6680;font-size:14px;max-width:30em}
+#err{max-width:32em}
+#err b{display:block;font-size:19px;margin-bottom:6px}
+#err .dt{color:#5A6680;font-size:13px;margin-top:10px;word-break:break-all}
+#err button{margin-top:16px;font:inherit;font-weight:700;background:#2B3A55;color:#fff;border:0;border-radius:12px;padding:12px 28px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="ld">
+  <h1>伸学クエスト</h1>
+  <div id="wait"><div class="sp"></div><div>読みこみ中…</div><div id="note"></div></div>
+  <div id="err" hidden><b id="err-t"></b><div id="err-m"></div><div class="dt" id="err-d"></div><button type="button" id="again">もう一度</button></div>
+</div>
+<noscript>このページを ひらくには JavaScript を オンに してください。</noscript>
+<script>
+/* 伸学クエスト本部の 入口ページ（Google の 外に 置く。GitHub Pages など）。
+ * Google アカウントが いくつも ログインしている ブラウザでは、本部（Apps Script の ウェブアプリ）を そのまま 開けない
+ * （Google が サポートしていない）。このページは、ログインの 情報（クッキー）を つけずに 本部へ たずねて、
+ * かえってきた ページ（本部の画面・部屋の ゲーム）を そのまま 出す。そのあとの 通信も クッキーなしで 本部へ。
+ * URL の ?r=部屋・&t=1 先生用・&view=mon みんなの画面・&solo=1 通信なし版 は、本部の URL と 同じ。
+ * 本部の URL は tools/make_loader.py が 入れる（このファイルには 書かない）。 */
+(function () {
+  var HUB = atob("aHR0cHM6Ly9zY3JpcHQuZ29vZ2xlLmNvbS9tYWNyb3Mvcy9BS2Z5Y2J4QmlHN3VvRkx5MnIwYTk5UUlWWjZ5TlJBY0JPSTc1TXBjeEFMT2F5MU1oS2ducUg5RkJPMmZseHNxcEFDTHJIb2NxZy9leGVj");
+  var TIMEOUT = 45000;
+  var $ = function (id) { return document.getElementById(id); };
+  var q; try { q = new URLSearchParams(location.search); } catch (e) { q = { get: function () { return null; } }; }
+  var base = (location.protocol === 'https:' || location.protocol === 'http:') ? location.origin + location.pathname : '';
+  var js = function (s) { return JSON.stringify(String(s)).replace(/</g, '\\u003c'); };
+
+  function fail(title, msg, detail) {
+    $('wait').hidden = true;
+    $('err').hidden = false;
+    $('err-t').textContent = title;
+    $('err-m').textContent = msg;
+    $('err-d').textContent = detail || '';
+  }
+  $('again').onclick = function () { location.reload(); };
+  var slow = setTimeout(function () { $('note').textContent = '本部の サーバーが 起きるまで、少し かかることが あります。'; }, 7000);
+
+  /* かえってきた ページの <head> の すぐあとに、本部の URL と この ページの URL を 入れる */
+  function inject(html) {
+    var pre = '<script>window.QUEST_API=' + js(HUB) + ';window.HUB_API=' + js(HUB) + ';window.HUB_BASE=' + js(base) + ';<\/script>';
+    var m = /<head(\s[^>]*)?>/i.exec(html);
+    if (m) return html.slice(0, m.index + m[0].length) + pre + html.slice(m.index + m[0].length);
+    return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + pre + '</head><body>' + html + '</body></html>';
+  }
+  function show(j) {
+    clearTimeout(slow);
+    var html = inject(j.html);
+    document.open();
+    document.write(html);
+    document.close();
+    if (j.title) { try { document.title = j.title; } catch (e) {} }
+  }
+
+  if (!HUB) { fail('ひらけませんでした', 'この 入口ページには、本部の URL が 入っていません。', 'make_loader.py で 作りなおしてください'); return; }
+  if (!window.fetch) { fail('ひらけませんでした', 'この ブラウザでは ひらけません。Safari・Chrome の 新しい 版で ひらいてください。'); return; }
+  var req = { op: 'page', r: q.get('r') || '', t: q.get('t') || '', view: q.get('view') || '', base: base };
+  var ac = window.AbortController ? new AbortController() : null, done = false;
+  var to = setTimeout(function () {
+    if (done) return; done = true;
+    if (ac) { try { ac.abort(); } catch (e) {} }
+    fail('時間が かかりすぎました', 'Wi-Fi を たしかめて、もう一度 ためしてください。何度も 出るときは、先生に 知らせてね。', 'タイムアウト（' + (TIMEOUT / 1000) + '秒）');
+  }, TIMEOUT);
+  var opt = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(req), credentials: 'omit', cache: 'no-store', redirect: 'follow' };
+  if (ac) opt.signal = ac.signal;
+  fetch(HUB, opt).then(function (r) {
+    return r.text().then(function (t) { return { status: r.status, text: t }; });
+  }).then(function (res) {
+    if (done) return; done = true; clearTimeout(to);
+    var j = null; try { j = JSON.parse(res.text); } catch (e) {}
+    if (j && j.ok && typeof j.html === 'string') return show(j);
+    if (j && j.ok === false) return fail('ひらけませんでした', 'もう一度 ためしてください。何度も 出るときは、先生に 知らせてね。', 'サーバー：' + String(j.err || '').slice(0, 200));
+    var head = String(res.text || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+    fail('ひらけませんでした', 'もう一度 ためしてください。何度も 出るときは、先生に 知らせてね。',
+      '（スタッフの方へ）本部の 答えが 読めません（' + res.status + '）。本部の Code.txt が 入口ページに 対応した 版か、デプロイが「全員」か、たしかめてください。' + (head ? '　' + head : ''));
+  }).catch(function (e) {
+    if (done) return; done = true; clearTimeout(to);
+    fail('つながりませんでした', 'Wi-Fi を たしかめて、もう一度 ためしてください。何度も 出るときは、先生に 知らせてね。',
+      '（スタッフの方へ）Wi-Fi が つながっているのに 出るときは、本部の Code.txt が 入口ページに 対応した 版か、デプロイが「全員」か、たしかめてください。（' + String((e && e.message) || e).slice(0, 120) + '）');
+  });
+})();
+</script>
+</body>
+</html>
