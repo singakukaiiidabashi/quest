@@ -339,7 +339,7 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 </style>
 <style>
     .sgk-source{position:absolute;right:calc(var(--u)*1.55);top:calc(var(--u)*.8);color:#fff;font:600 calc(var(--u)*1.23)/1.6 "Yu Gothic",Meiryo,sans-serif;background:rgba(12,45,90,.74);border-radius:99px;padding:0 .78em;letter-spacing:.02em;pointer-events:none}
-    </style></head>
+    </style><style id="kRuleCss">/* 2026-12-23 漢字の 丸つけの きまり（野菜の れい） */.kRuleRow{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:calc(var(--u)*2.4);align-items:center;flex:1;min-height:0}.kRule{background:#fff;border-radius:calc(var(--u)*2);box-shadow:0 calc(var(--u)*.7) 0 #0e2a5233;padding:calc(var(--u)*1.1) calc(var(--u)*1.4) calc(var(--u)*1.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.5);min-height:0;text-align:center}.kRule h3{font-family:var(--ft);font-size:calc(var(--u)*2.5);line-height:1.2;margin:0;color:var(--ink)}.kRule h3 small{font-size:.62em;font-weight:700;color:#4d6385;margin-left:.35em;white-space:nowrap}.kRule svg{width:100%;height:auto;max-height:calc(var(--u)*20);display:block}.kRule p{font-size:calc(var(--u)*2.05);line-height:1.4;margin:0}.kRed{color:#ff5a4e}.kRule .kj,.kMini .kj{font-family:"UD デジタル 教科書体 NK-R","UD デジタル 教科書体 N-R","UD Digi Kyokasho NK-R","BIZ UDPGothic","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;font-weight:700}.kCapRow{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);min-height:0}.kCapRow>p{margin:0}.kMini{flex:none;width:calc(var(--u)*17);height:auto;display:block;background:#fff;border-radius:calc(var(--u)*1.2);box-shadow:0 calc(var(--u)*.4) 0 #0e2a5233}</style></head>
 <body class="p1">
 <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
@@ -423,12 +423,11 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 
 <section class="pg" id="pgFlow" data-t="今日の ながれ" data-at="0" data-len="5">
 <h2 class="h pop">今日の ながれ</h2>
-<div class="g5">
+<div class="g5" style="grid-template-columns:repeat(4,minmax(0,1fr))">
 <div class="card pop" style="--i:1"><b class="no" style="background:var(--c1)">1</b><svg viewBox="0 0 150 130" aria-hidden="true"><rect x="12" y="20" width="126" height="92" rx="6" fill="#fff" stroke="#0e2a52" stroke-width="5"/><path d="M12 50h126M12 81h126M54 20v92M96 20v92" stroke="#0e2a52" stroke-width="4"/><path d="M58 24h34v22H58zM100 24h34v22h-34z" fill="#bfe6ff"/><path d="M16 54h34v23H16zM16 85h34v23H16z" fill="#ffe28a"/><circle cx="75" cy="65.5" r="8" fill="none" stroke="#ff5a4e" stroke-width="5"/><circle cx="117" cy="96" r="8" fill="none" stroke="#ff5a4e" stroke-width="5"/></svg><h3>算数</h3><p>じょうけんを<br>せいりする</p></div>
 <div class="card pop" style="--i:2"><b class="no" style="background:var(--c2)">2</b><svg viewBox="0 0 160 130" aria-hidden="true"><g stroke="#0e2a52" stroke-width="5"><rect x="8" y="16" width="64" height="96" rx="8" fill="#fff"/><rect x="88" y="16" width="64" height="96" rx="8" fill="#fff"/></g><g font-size="50" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif"><text x="40" y="82" fill="#ff8a00">A</text><text x="120" y="82" fill="#8b5cf6">B</text></g></svg><h3>漢字</h3><p>AとB、どれくらい<br>おぼえている？</p></div>
-<div class="card pop" style="--i:3"><b class="no" style="background:var(--c5)">3</b><svg viewBox="4 0 108 90" aria-hidden="true"><use href="#ear" width="116" height="90"/></svg><h3>聞き取り</h3><p>手がかりを<br>見つけよう</p></div>
-<div class="card pop" style="--i:4"><b class="no" style="background:var(--c3)">4</b><svg viewBox="0 0 150 116" aria-hidden="true"><use href="#ipad"/></svg><h3>伸学クエスト</h3><p>たしかめ 18問と<br>冒険</p></div>
-<div class="card pop" style="--i:5"><b class="no" style="background:var(--c4)">5</b><svg viewBox="0 0 150 130" aria-hidden="true"><use href="#diary" x="4" y="12" width="86" height="104"/><use href="#hero" x="82" y="44" width="62" height="72"/></svg><h3>ふり返り</h3><p>日記と<br>明日の 計画</p></div>
+<div class="card pop" style="--i:3"><b class="no" style="background:var(--c3)">3</b><svg viewBox="0 0 150 116" aria-hidden="true"><use href="#ipad"/></svg><h3>伸学クエスト</h3><p>たしかめ 18問と<br>冒険</p></div>
+<div class="card pop" style="--i:4"><b class="no" style="background:var(--c4)">4</b><svg viewBox="0 0 150 130" aria-hidden="true"><use href="#diary" x="4" y="12" width="86" height="104"/><use href="#hero" x="82" y="44" width="62" height="72"/></svg><h3>ふり返り</h3><p>日記と<br>明日の 計画</p></div>
 </div>
 </section>
 
@@ -580,61 +579,7 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 
 <section class="pg" id="pgKan" data-t="漢字A・B テスト" data-at="45" data-len="10"></section>
 
-<section class="pg" data-t="聞き取り（3）" data-steps="4" data-at='55' data-len='15'>
-<div class="mast"><h2 class="h">聞き取り（3）　お風呂はだれから？</h2><span class="tag">国語テキスト 2ページ</span></div>
-<div class="hear">
-<div class="card pop" style="--i:1"><svg viewBox="0 0 330 330" aria-hidden="true"><rect x="8" y="8" width="314" height="314" rx="10" fill="#fff" stroke="#0e2a52" stroke-width="5"/><path d="M30 34h196" stroke="#9cc3ea" stroke-width="8" stroke-linecap="round"/>
-<g fill="none" stroke="#0e2a52" stroke-width="3"><path d="M22 58h138v244H22zM68 92v210M114 92v210M22 92h138M22 126h138M172 58h92v244h-92zM218 92v210M172 92h92M172 126h92"/></g>
-<g font-size="17" font-weight="800" text-anchor="middle" fill="#1d55b0"><text x="91" y="81">3日目</text><text x="218" y="81">2日目</text></g>
-<g font-size="15" font-weight="800" text-anchor="middle" fill="#0e2a52"><text x="45" y="114">(5)</text><text x="91" y="114">(4)</text><text x="137" y="114">(3)</text><text x="195" y="114">(2)</text><text x="241" y="114">(1)</text></g>
-<g font-size="17" font-weight="800" text-anchor="middle" fill="#0e2a52"><text x="294" y="98">聞</text><text x="294" y="120">き</text><text x="294" y="142">取</text><text x="294" y="164">り</text></g>
-<rect x="116" y="94" width="42" height="206" rx="6" fill="#ffd34d" opacity=".55" style="mix-blend-mode:multiply"/><rect x="116" y="94" width="42" height="206" rx="6" fill="none" stroke="#ff5a4e" stroke-width="6"/></svg><p class="mid">（3）の らん</p><p class='sub' style='font-size:calc(var(--u)*2)'>きのう お休みだった 人も<br>（3）からで だいじょうぶ</p></div>
-<div class="ev">
-<div class="card" data-live="0"><svg viewBox="4 0 108 90" aria-hidden="true"><use href="#ear" width="116" height="90"/></svg><b>聞く</b><span>さいごの といまで<br>よく 聞こう</span></div>
-<div class="card" data-live="1"><svg viewBox="0 0 110 90" aria-hidden="true"><use href="#writing"/></svg><b>書く</b><span>答えを（3）に 書こう</span></div>
-<div class="card" data-live="2"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#talk"/></svg><b>手がかり</b><span>どの 言葉を 聞いて<br>そう 思った？</span></div>
-<div class="card" data-live="3"><svg viewBox="0 0 110 90" aria-hidden="true"><use href="#okx"/></svg><b>たしかめる</b><span>先生と いっしょに<br>答えあわせ</span></div>
-</div>
-</div>
-</section>
-
-<section class="pg" data-t="聞き取り（4）" data-steps="4" >
-<div class="mast"><h2 class="h">聞き取り（4）　わすれ物に 注意</h2><span class="tag">国語テキスト 2ページ</span></div>
-<div class="hear">
-<div class="card pop" style="--i:1"><svg viewBox="0 0 330 330" aria-hidden="true"><rect x="8" y="8" width="314" height="314" rx="10" fill="#fff" stroke="#0e2a52" stroke-width="5"/><path d="M30 34h196" stroke="#9cc3ea" stroke-width="8" stroke-linecap="round"/>
-<g fill="none" stroke="#0e2a52" stroke-width="3"><path d="M22 58h138v244H22zM68 92v210M114 92v210M22 92h138M22 126h138M172 58h92v244h-92zM218 92v210M172 92h92M172 126h92"/></g>
-<g font-size="17" font-weight="800" text-anchor="middle" fill="#1d55b0"><text x="91" y="81">3日目</text><text x="218" y="81">2日目</text></g>
-<g font-size="15" font-weight="800" text-anchor="middle" fill="#0e2a52"><text x="45" y="114">(5)</text><text x="91" y="114">(4)</text><text x="137" y="114">(3)</text><text x="195" y="114">(2)</text><text x="241" y="114">(1)</text></g>
-<g font-size="17" font-weight="800" text-anchor="middle" fill="#0e2a52"><text x="294" y="98">聞</text><text x="294" y="120">き</text><text x="294" y="142">取</text><text x="294" y="164">り</text></g>
-<rect x="70" y="94" width="42" height="206" rx="6" fill="#ffd34d" opacity=".55" style="mix-blend-mode:multiply"/><rect x="70" y="94" width="42" height="206" rx="6" fill="none" stroke="#ff5a4e" stroke-width="6"/></svg><p class="mid">（4）の らん</p></div>
-<div class="ev">
-<div class="card" data-live="0"><svg viewBox="4 0 108 90" aria-hidden="true"><use href="#ear" width="116" height="90"/></svg><b>聞く</b><span>さいごの といまで<br>よく 聞こう</span></div>
-<div class="card" data-live="1"><svg viewBox="0 0 110 90" aria-hidden="true"><use href="#writing"/></svg><b>書く</b><span>答えを（4）に 書こう</span></div>
-<div class="card" data-live="2"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#talk"/></svg><b>手がかり</b><span>どの 言葉を 聞いて<br>そう 思った？</span></div>
-<div class="card" data-live="3"><svg viewBox="0 0 110 90" aria-hidden="true"><use href="#okx"/></svg><b>たしかめる</b><span>先生と いっしょに<br>答えあわせ</span></div>
-</div>
-</div>
-</section>
-
-<section class="pg" data-t="聞き取り（5）" data-steps="4" >
-<div class="mast"><h2 class="h">聞き取り（5）　遠足の日の 天気</h2><span class="tag">国語テキスト 2ページ</span></div>
-<div class="hear">
-<div class="card pop" style="--i:1"><svg viewBox="0 0 330 330" aria-hidden="true"><rect x="8" y="8" width="314" height="314" rx="10" fill="#fff" stroke="#0e2a52" stroke-width="5"/><path d="M30 34h196" stroke="#9cc3ea" stroke-width="8" stroke-linecap="round"/>
-<g fill="none" stroke="#0e2a52" stroke-width="3"><path d="M22 58h138v244H22zM68 92v210M114 92v210M22 92h138M22 126h138M172 58h92v244h-92zM218 92v210M172 92h92M172 126h92"/></g>
-<g font-size="17" font-weight="800" text-anchor="middle" fill="#1d55b0"><text x="91" y="81">3日目</text><text x="218" y="81">2日目</text></g>
-<g font-size="15" font-weight="800" text-anchor="middle" fill="#0e2a52"><text x="45" y="114">(5)</text><text x="91" y="114">(4)</text><text x="137" y="114">(3)</text><text x="195" y="114">(2)</text><text x="241" y="114">(1)</text></g>
-<g font-size="17" font-weight="800" text-anchor="middle" fill="#0e2a52"><text x="294" y="98">聞</text><text x="294" y="120">き</text><text x="294" y="142">取</text><text x="294" y="164">り</text></g>
-<rect x="24" y="94" width="42" height="206" rx="6" fill="#ffd34d" opacity=".55" style="mix-blend-mode:multiply"/><rect x="24" y="94" width="42" height="206" rx="6" fill="none" stroke="#ff5a4e" stroke-width="6"/></svg><p class="mid">（5）の らん</p></div>
-<div class="ev">
-<div class="card" data-live="0"><svg viewBox="4 0 108 90" aria-hidden="true"><use href="#ear" width="116" height="90"/></svg><b>聞く</b><span>さいごの といまで<br>よく 聞こう</span></div>
-<div class="card" data-live="1"><svg viewBox="0 0 110 90" aria-hidden="true"><use href="#writing"/></svg><b>書く</b><span>答えを（5）に 書こう</span></div>
-<div class="card" data-live="2"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#talk"/></svg><b>手がかり</b><span>どの 言葉を 聞いて<br>そう 思った？</span></div>
-<div class="card" data-live="3"><svg viewBox="0 0 110 90" aria-hidden="true"><use href="#okx"/></svg><b>たしかめる</b><span>先生と いっしょに<br>答えあわせ</span></div>
-</div>
-</div>
-</section>
-
-<section class="pg" id="pgBrk2" data-t="5分 休けい" data-at="70" data-len="5" data-tm="brk2" data-setup>
+<section class="pg" id="pgBrk2" data-t="5分 休けい" data-at="55" data-len="5" data-tm="brk2" data-setup>
 <div class="mast"><h2 class="h">5分 休けい</h2><span class="tag">つぎは 伸学クエスト</span></div>
 <div class="two fill">
 <div class="stack">
@@ -646,21 +591,21 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 </div>
 </section>
 
-<section class="pg" id="pgQR" data-t="入口QR" data-at="75" data-len="25" data-tm="brk2">
+<section class="pg" id="pgQR" data-t="入口QR" data-at="60" data-len="5" data-tm="brk2">
 <div class="mast"><h2 class="h">伸学クエストに 入ろう！</h2><div class="r"><button class="tp" data-id="brk2"></button><span class="tag" id="qrRoom">クラスを かくにん</span></div></div>
 <div class="qrWrap">
 <div class="stack">
 <p class="card line"><b class="no">1</b>iPadの カメラで QRを 読もう</p>
-<p class="card line"><b class="no n2">2</b><span>きのうまでと <b class="em">同じ</b> チーム・番号を<br>えらぼう</span></p>
-<p class="card line"><b class="no n3">3</b><span>名前も <b class="em">同じ</b> ひらがなで 入れよう</span></p>
-<p class="cap">こまったら、手を あげてね</p>
+<p class="card line"><b class="no n2">2</b><span>Comiruの 番号と<br>たんじょう日で ログイン</span></p>
+<p class="card line"><b class="no n3">3</b><span>チーム・番号は 今までと <b class="em">同じ</b></span></p>
+<p class="cap">名前は 自動で 出るよ。<br>こまったら、手を あげてね</p>
 </div>
 <div id="qrView"></div>
 </div>
 <div class="tools"><button type="button" class="teacher" data-config>クラスを設定</button><button type="button" class="primary" id="intoGame">入室を確認して、今日の たしかめへ</button></div>
 </section>
 
-<section class="pg" id="pgLab" data-t="たしかめ 18問">
+<section class="pg" id="pgLab" data-t="たしかめ 18問" data-at="65" data-len="10">
 <div class="mast"><h2 class="h">たしかめ 18問</h2><span class="tag">1問 1回だけ</span></div>
 <div class="pick p2">
 <div class="card pop" style="--i:1;border-top:calc(var(--u)*.9) solid #ffc21f"><b class="no" style="background:#d99a00">1</b><svg viewBox="0 0 200 92" aria-hidden="true"><g fill="#ffd34d" stroke="#0e2a52" stroke-width="4"><rect x="28" y="4" width="24" height="24" rx="5"/><rect x="58" y="4" width="24" height="24" rx="5"/><rect x="88" y="4" width="24" height="24" rx="5"/><rect x="28" y="34" width="24" height="24" rx="5"/><rect x="58" y="34" width="24" height="24" rx="5"/><rect x="88" y="34" width="24" height="24" rx="5"/><rect x="28" y="64" width="24" height="24" rx="5"/><rect x="58" y="64" width="24" height="24" rx="5"/><rect x="88" y="64" width="24" height="24" rx="5"/></g><use href="#star" x="130" y="20" width="50" height="50"/></svg><h3>新しい 数字の 9問</h3></div>
@@ -670,7 +615,7 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 <p class="gold pop" style="--i:4">正解は 明日！ 自分で 考えた ところまでで いいよ</p>
 </section>
 
-<section class="pg screen" id="pgPlay" data-t="たしかめと 冒険" data-cast>
+<section class="pg screen" id="pgPlay" data-t="たしかめと 冒険" data-at="75" data-len="25" data-cast>
 <div class="strip"><div class="st"><b>3日目 じょうけん整理</b><span class="phT">みんなの画面</span></div><p class="ms"><span data-ph="lobby">先生の 合図を まとう。はじめは たしかめ 18問だよ</span><span data-ph="adv">iPadは とじないで。18問 おわったら 冒険へ！</span><span data-ph="raid">みんなで 魔王に いどもう！</span><span data-ph="result">けっか発表！　みんなに 大きな はく手</span></p><div class="lk lkT"></div></div>
 </section>
 
@@ -689,7 +634,7 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 <div class="stack">
 <p class="card line pop" style="--i:2"><b class="no n3">!</b><span>「こたえを 送って いる とちゅう…」の 人は、<b class="em">とじないで</b> 手を あげてね</span></p>
 <p class="card line pop" style="--i:3"><b class="no">1</b><span>iPadの「冒険の きろく」を 見よう</span></p>
-<p class="card line pop" style="--i:4"><b class="no n2">2</b><span>まちがいから 立ち直った 回数を、<br>日記の「3日目」に 書こう</span></p>
+<p class="card line pop" style="--i:4"><b class="no n2">2</b><span>立ち直りの 回数を「3日目」に。<br>出ないときは 書かずに、先生と 確認</span></p>
 </div>
 </div>
 <p class="gold pop" style="--i:5">数字が かわったとき、何を 思い出した？</p>
@@ -828,7 +773,7 @@ labs:{pgKan:[
 {k:'test',set:'B',m:2,label:'Bの テスト',title:'漢字B　テスト',tag:'1回だけ・10問・2分',h:'Bの 紙に 書こう',p:'おぼえているところから 書こう。<br>分からなくても だいじょうぶ！',eh:'手を とめよう',ep:'赤ペンを 出して、となりの 人と Aと Bの 紙を こうかんしよう。',next:'Aの 交換採点へ'},
 {k:'mark',set:'A',label:'Aの 採点',title:'漢字A　交換採点',tag:'10問・1問 10点',a:'Aと Bの 紙を、となりの 人と こうかんしよう',c:'正しい 字には 小さく ○。ことばが 全部 あっていたら 10点。<br>一部だけなら 番号は ×。Aの 点数を 書こう。つぎは Bだよ',next:'Aの 答えを消して Bの 採点へ'},
 {k:'mark',set:'B',label:'Bの 採点',title:'漢字B　交換採点',tag:'10問・1問 10点',a:'つぎは Bの 紙を 出そう',next:'答えを消して 点の かくにんへ'},
-{k:'cover',label:'点の かくにん',title:'点を たしかめよう',tag:'Aと B',html:'<div class="two fill"><div class="stack"><div class="card"><p class="big">自分の Aと Bの 点を<br>たしかめて、先生に 見せよう</p></div><div class="card"><p class="big">まちがえた 漢字は、<br><b class="em">今日から 家で れんしゅうして いいよ</b></p></div><p class="cap">クラスの けっかは、明日 みんなで 見るよ</p></div><div class="card cen"><svg style="width:100%;height:calc(var(--u)*24)" viewBox="0 0 200 150" aria-hidden="true"><g stroke="#0e2a52" stroke-width="5"><rect x="12" y="16" width="78" height="112" rx="9" fill="#fff" transform="rotate(-6 51 72)"/><rect x="106" y="16" width="78" height="112" rx="9" fill="#fff" transform="rotate(5 145 72)"/></g><g font-size="52" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif"><text x="49" y="76" fill="#ff8a00" transform="rotate(-6 51 72)">A</text><text x="146" y="76" fill="#8b5cf6" transform="rotate(5 145 72)">B</text></g><path d="M28 104h44M124 106h44" stroke="#9cc3ea" stroke-width="7" stroke-linecap="round"/></svg></div></div>',next:'聞き取りへ'}]}};</script>
+{k:'cover',label:'点の かくにん',title:'点を たしかめよう',tag:'Aと B',html:'<div class="two fill"><div class="stack"><div class="card"><p class="big">自分の Aと Bの 点を<br>たしかめて、先生に 見せよう</p></div><div class="card"><p class="big">まちがえた 漢字は、<br><b class="em">今日から 家で れんしゅうして いいよ</b></p></div><p class="cap">クラスの けっかは、明日 みんなで 見るよ</p></div><div class="card cen"><svg style="width:100%;height:calc(var(--u)*24)" viewBox="0 0 200 150" aria-hidden="true"><g stroke="#0e2a52" stroke-width="5"><rect x="12" y="16" width="78" height="112" rx="9" fill="#fff" transform="rotate(-6 51 72)"/><rect x="106" y="16" width="78" height="112" rx="9" fill="#fff" transform="rotate(5 145 72)"/></g><g font-size="52" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif"><text x="49" y="76" fill="#ff8a00" transform="rotate(-6 51 72)">A</text><text x="146" y="76" fill="#8b5cf6" transform="rotate(5 145 72)">B</text></g><path d="M28 104h44M124 106h44" stroke="#9cc3ea" stroke-width="7" stroke-linecap="round"/></svg></div></div>',next:'休けいへ'}]}};</script>
 <script>
 /* 新小4 冬期プレ体験　2〜4日目の教室用スライド　共通の進行部分
    初日の本番（button.html）の操作・解答の二段階表示・接続手順を引き継ぐ。日ごとの内容は DAYCFG（src/dayN.js）と画面（src/dayN.html）。 */
@@ -843,7 +788,7 @@ const nSteps=i=>Number(pages[i].dataset.steps||1);
 const tmOf=i=>pages[i].dataset.tm||'';
 
 /* ---- 途中で読み直しても、画面・時計・算数の表示クラスだけ戻す（答えと接続は戻さない） ---- */
-const KEY='sgk-pre4-day'+DAY+'.26-12',STALE=4*3600e3;
+const KEY='sgk-pre4-day'+DAY+'.26-12.2',STALE=4*3600e3;
 let saved={};try{saved=JSON.parse(sessionStorage.getItem(KEY)||'{}')||{}}catch(x){saved={}}
 const fresh=!!saved.t&&Date.now()>=saved.t&&Date.now()-saved.t<STALE&&performance.getEntriesByType('navigation')[0]?.type==='reload';
 let idx=fresh&&Number.isInteger(saved.p)&&saved.p>=0&&saved.p<N?saved.p:0;
@@ -1008,11 +953,11 @@ function renderX(){const d=xt();if(!d)return;const el=pages[idx],q=d.seq[d.s],la
  if(q.k==='mark'||q.k==='fix'){
   if(d.visible){
    html+=`<div class="surface"><div class="card kanBoard"><img alt="${name}の答え　右から1番" src="${img}"></div>`;
-   html+=q.k==='mark'?'<p class="cap">'+(q.c||'正しい 字には 小さく ○。ことばが 全部 あっていたら 10点。<br>一部だけなら 番号は ×。点数を 書いて、本人に 返そう')+'</p></div>'
+   html+=q.k==='mark'?'<div class="kCapRow">'+(q.set==='A'?'<svg class="kMini" viewBox="0 0 178 70" role="img" aria-label="れい。「野」だけ 合っているときは、野に 小さく 丸、番号の 10に ばつ。"><text x="32" y="45" text-anchor="middle" font-size="24" font-weight="800" fill="#0e2a52">(10)</text><path d="M8 19 L56 53 M56 19 L8 53" stroke="#ff5a4e" stroke-width="6" stroke-linecap="round" fill="none"/><text class="kj" x="94" y="54" text-anchor="middle" font-size="48" fill="#0e2a52">野</text><circle cx="127" cy="16" r="8" fill="none" stroke="#ff5a4e" stroke-width="4"/><rect x="138" y="14" width="34" height="44" rx="6" fill="#fff" stroke="#9aa9bf" stroke-width="3" stroke-dasharray="6 5"/></svg>':'')+'<p class="cap">'+(q.c||'正しい 字には 小さく ○。ことばが 全部 あっていたら 10点。<br>一部だけなら 番号は ×。点数を 書いて、本人に 返そう')+'</p></div></div>'
     :'<div class="tools"><span class="faceLine" id="xTime"></span><span class="cap">えんぴつは しまって、まちがえた 字を おぼえよう</span></div></div>';
    ctr+=xb('hide','答えを かくす')
   }else if(q.k==='mark'){
-   html+=`<div class="two fill"><div class="stack"><p class="card line"><b class="no">1</b><span>${q.a||'となりの 人と 紙を こうかんしよう'}</span></p><p class="card line"><b class="no n2">2</b>赤ペンを 出そう</p><p class="card line"><b class="no n3">3</b>右から 1番。1問 10点、ぜんぶで 100点</p></div><div class="card cen"><svg style="width:70%;height:auto" viewBox="0 0 110 90" aria-hidden="true"><use href="#okx"/></svg><p class="mid sub">答えは 先生が 出すまで ひみつ</p></div></div>`;
+   html+=`<div class="two fill"><div class="stack"><p class="card line"><b class="no">1</b><span>${q.a||'となりの 人と 紙を こうかんしよう'}</span></p><p class="card line"><b class="no n2">2</b>赤ペンを 出そう</p><p class="card line"><b class="no n3">3</b>右から 1番。1問 10点、ぜんぶで 100点</p></div><div class="kRule"><h3>合っている 字に 小さく <b class="kRed">○</b><small>（漢字Aの れい）</small></h3><svg viewBox="0 0 420 226" role="img" aria-label="丸つけの れい。ことばが ぜんぶ 合っていれば 10点。1字だけ 合っているときは、合っている 野に 小さく 丸を つけて、番号の 10に ばつを つける。0点。"><rect x="8" y="4" width="194" height="218" rx="16" fill="#eef7ff" stroke="#bcd9f5" stroke-width="3"/><rect x="218" y="4" width="194" height="218" rx="16" fill="#fff4f2" stroke="#ffc9c2" stroke-width="3"/><g text-anchor="middle" font-weight="800" fill="#0e2a52"><text x="105" y="29" font-size="18">ぜんぶ 合っている</text><text x="315" y="29" font-size="18">1字だけ 合っている</text><text x="105" y="61" font-size="25">(10)</text><text x="315" y="61" font-size="25">(10)</text><text class="kj" x="98" y="123" font-size="58">野</text><text class="kj" x="98" y="185" font-size="58">菜</text><text class="kj" x="308" y="123" font-size="58">野</text></g><g fill="none" stroke="#ff5a4e" stroke-linecap="round"><path d="M289 40 L341 72 M341 40 L289 72" stroke-width="6"/><circle cx="142" cy="84" r="11" stroke-width="5"/><circle cx="142" cy="146" r="11" stroke-width="5"/><circle cx="352" cy="84" r="11" stroke-width="5"/></g><rect x="281" y="137" width="54" height="54" rx="8" fill="#fff" stroke="#9aa9bf" stroke-width="3" stroke-dasharray="7 6"/><text x="308" y="169" text-anchor="middle" font-size="13" font-weight="800" fill="#7b8aa3">ちがう字</text><text x="105" y="213" text-anchor="middle" font-size="22" font-weight="800" fill="#157cc9">10点</text><text x="315" y="213" text-anchor="middle" font-size="22" font-weight="800" fill="#ff5a4e">0点</text></svg><p>1字でも ちがえば、番号に <b class="kRed">×</b>（0点）</p></div></div>`;
    ctr+=xb('reveal',d.arm?'もう一度で 答えを出す':'先生用　'+name+'の 答えを出す',true)
   }else{html+=face(q.h,q.p);ctr+=xb('reveal',d.arm?'もう一度で 答えを出す':'直しの答えを出す')}
  }else if(q.k==='test')html+=end?face(q.eh,q.ep):face(q.h,q.p);
