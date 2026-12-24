@@ -210,6 +210,23 @@ body[data-mc=A] .gates,body[data-mc=B] .gates{grid-template-columns:minmax(0,1fr
 #pgQR .tp{display:none}.run-brk2 #pgQR .tp{display:inline-flex}
 #qrView{height:calc(var(--u)*35.8);width:calc(var(--u)*35.8);margin:auto;padding:calc(var(--u)*.4);display:grid;place-items:center;background:#fff;border-radius:calc(var(--u)*1.55);text-align:center;font-size:calc(var(--u)*2.4)}
 #qrView svg{display:block;width:100%;height:auto;shape-rendering:crispEdges}
+/* みんなの きょうの一問（結果発表の 全員カードを「冒険の きろく」にも 残す。2026-12-24）。カードが 読みとれた ときだけ、絵の 場所を カードに かえる */
+#pgRec:not(.has-one) .oneH{display:none}
+#pgRec.has-one .mast .h:not(.oneH){display:none}
+#pgRec.has-one .dia{display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+#pgRec.has-one .dia>.card:not(.one){display:none}
+#pgRec.has-one .dia>.card.one{flex:1;min-height:0;align-items:stretch;justify-content:flex-start;background:#14183c;padding:calc(var(--u)*1.1) calc(var(--u)*1.2)}
+#pgRec.has-one .dia .stack{flex:none;flex-direction:row;gap:calc(var(--u)*1.2)}
+#pgRec.has-one .dia .stack .card{flex:1;padding:calc(var(--u)*.7) calc(var(--u)*1.1)}
+#pgRec.has-one .dia .stack .line{font-size:calc(var(--u)*1.65);line-height:1.3;gap:.5em}
+#pgRec.has-one .gold{font-size:calc(var(--u)*2.1)}
+.oneT{flex:none;margin:0;text-align:center;font:800 calc(var(--u)*2.5)/1.2 var(--ft);color:#ffd97a}
+.oneG{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--oc,4),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:.4em;font-size:calc(var(--u)*1.4);line-height:1.25;color:#fff;text-align:left;font-weight:700}
+.oc{display:grid;grid-template-columns:2.3em minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:.45em;padding:.2em .5em;border:.12em solid #5b79b8;border-radius:.6em;background:#22335c;overflow:hidden;min-height:0}
+.card.one .oc>svg,.card.one .oc>i{grid-row:1/3;align-self:center;width:2.3em;height:2.3em;flex:none;margin:0}
+.oc>i{border-radius:50%;background:#3a4d7d}
+.oc>b{font-size:1.15em;color:#ffd97a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc>span{font-size:.92em}
 /* みんなの画面 */
 .pg.screen{padding:calc(var(--u)*.5) calc(var(--u)*.8) 0;gap:0}
 .strip{height:calc(var(--u)*4.7);display:flex;align-items:center;gap:calc(var(--u)*1.1);color:#fff;background:var(--ink);border-radius:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.2)}
@@ -607,8 +624,9 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 </section>
 
 <section class="pg" id="pgRec" data-t="冒険の きろく" data-at="100" data-len="5">
-<div class="mast"><h2 class="h">冒険の きろくを 見よう</h2><span class="tag">iPadで 見よう</span></div>
+<div class="mast"><h2 class="h oneH">みんなの きょうの一問</h2><h2 class="h">冒険の きろくを 見よう</h2><span class="tag">iPadで 見よう</span></div>
 <div class="dia">
+<div class="card one" id="oneBox" hidden><svg id="oneDefs" style="position:absolute;width:0;height:0;overflow:hidden;flex:none" aria-hidden="true"></svg><div class="oneG" id="oneGrid"></div></div>
 <div class="card pop" style="--i:1"><svg viewBox="0 0 320 262" aria-hidden="true"><rect x="4" y="4" width="312" height="254" rx="20" fill="#0e2a52"/><circle cx="12.5" cy="131" r="2.6" fill="#6d86a3"/><rect x="21" y="18" width="278" height="226" rx="5" fill="#14183c"/><text x="160" y="45" font-size="19" font-weight="800" text-anchor="middle" fill="#f5c542">せいちょうの記録</text><rect x="31" y="70" width="108" height="158" rx="9" fill="#20265a" stroke="#6470ac" stroke-width="2.5"/><text x="85" y="90" font-size="12.5" font-weight="700" text-anchor="middle" fill="#d6dbf7">きょうの はじめ</text><g transform="translate(40 95) scale(0.72) translate(2 8)"><ellipse cx="60" cy="125" rx="30" ry="5" fill="#000" opacity=".28"/><path d="M18 70 L42 70 L42 88 C42 98 30 104 30 104 C30 104 18 98 18 88Z" fill="#b98a55" stroke="#3b2a20" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="84" r="4" fill="#7a5a34"/><rect x="47" y="96" width="10" height="20" rx="3" fill="#8f2c22" stroke="#3b2a20" stroke-width="2"/><rect x="63" y="96" width="10" height="20" rx="3" fill="#8f2c22" stroke="#3b2a20" stroke-width="2"/><path d="M44 114 h15 v8 h-17 q0 -6 2 -8Z M61 114 h15 q3 2 3 8 h-18Z" fill="#8b5a2b" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/><path d="M42 66 C42 60 48 58 60 58 C72 58 78 60 78 66 L80 98 L40 98Z" fill="#e25545" stroke="#3b2a20" stroke-width="2.5" stroke-linejoin="round"/><rect x="41" y="86" width="38" height="6" fill="#8f2c22" stroke="#3b2a20" stroke-width="1.5"/><rect x="56" y="85" width="8" height="8" rx="1.5" fill="#ffd23f" stroke="#9a7400" stroke-width="1.5"/><path d="M76 66 L92 78" stroke="#e25545" stroke-width="9" stroke-linecap="round"/><path d="M76 66 L92 78" stroke="#3b2a20" stroke-width="12" stroke-linecap="round" opacity="0"/><path d="M89.5 75.5 L104.9 39.8 L112 33 L111.9 42.8 L96.5 78.5Z" fill="#e8eef7" stroke="#3b2a20" stroke-width="2.2" stroke-linejoin="round"/><path d="M86 72 L100 84" stroke="#ffd23f" stroke-width="4.5" stroke-linecap="round"/><path d="M90 81 L85 87" stroke="#7a4520" stroke-width="4.5" stroke-linecap="round"/><circle cx="92" cy="78" r="5.5" fill="#ffd9b5" stroke="#3b2a20" stroke-width="2"/><g transform="translate(20.6 -6) scale(1.23)"><circle cx="32" cy="37" r="15" fill="#ffd9b5" stroke="#3b2a20" stroke-width="2.5"/><circle cx="26.5" cy="38" r="2.2" fill="#3b2a20"/><circle cx="37.5" cy="38" r="2.2" fill="#3b2a20"/><path d="M28 44 Q32 47 36 44" fill="none" stroke="#3b2a20" stroke-width="2" stroke-linecap="round"/><ellipse cx="22" cy="43" rx="3" ry="1.8" fill="#ff9aa8" opacity=".7"/><ellipse cx="42" cy="43" rx="3" ry="1.8" fill="#ff9aa8" opacity=".7"/><path d="M16 34 C14 18 24 12 32 12 C42 12 50 18 48 34 L45 26 L40 30 L37 21 L31 29 L25 21 L21 30Z" fill="#7a4520" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/><rect x="17" y="27" width="30" height="5" rx="2" fill="#e74c3c"/></g></g><text x="85" y="218" font-size="21" font-weight="800" text-anchor="middle" fill="#fff">Lv3</text><path d="M148 133l24 17-24 17z" fill="#f5c542"/><rect x="180" y="60" width="106" height="172" rx="9" fill="#2a3170" stroke="#f5c542" stroke-width="3.5"/><text x="233" y="82" font-size="14.5" font-weight="800" text-anchor="middle" fill="#fff">いま</text><g transform="translate(181 86) scale(0.84) translate(2 8)"><ellipse cx="60" cy="125" rx="30" ry="5" fill="#000" opacity=".28"/><path d="M42 62 C30 78 26 98 24 116 C36 110 46 114 52 108 L50 66Z" fill="#b3372b" stroke="#3b2a20" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 70 L42 70 L42 88 C42 98 30 104 30 104 C30 104 18 98 18 88Z" fill="#cfd8e3" stroke="#3b2a20" stroke-width="2.5" stroke-linejoin="round"/><polygon points="30.0,77.5 31.9,82.4 37.1,82.7 33.0,86.0 34.4,91.1 30.0,88.2 25.6,91.1 27.0,86.0 22.9,82.7 28.1,82.4" fill="#7f8ea3"/><rect x="47" y="96" width="10" height="20" rx="3" fill="#8f2c22" stroke="#3b2a20" stroke-width="2"/><rect x="63" y="96" width="10" height="20" rx="3" fill="#8f2c22" stroke="#3b2a20" stroke-width="2"/><path d="M44 114 h15 v8 h-17 q0 -6 2 -8Z M61 114 h15 q3 2 3 8 h-18Z" fill="#6b4426" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/><path d="M45 115 h13 M62 115 h13" stroke="#ffd23f" stroke-width="2.5"/><path d="M42 66 C42 60 48 58 60 58 C72 58 78 60 78 66 L80 98 L40 98Z" fill="#e25545" stroke="#3b2a20" stroke-width="2.5" stroke-linejoin="round"/><rect x="41" y="86" width="38" height="6" fill="#8f2c22" stroke="#3b2a20" stroke-width="1.5"/><rect x="56" y="85" width="8" height="8" rx="1.5" fill="#ffd23f" stroke="#9a7400" stroke-width="1.5"/><path d="M52 68 L60 76 L68 68" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/><ellipse cx="43" cy="65" rx="8" ry="5.5" fill="#cfd8e3" stroke="#3b2a20" stroke-width="2"/><ellipse cx="77" cy="65" rx="8" ry="5.5" fill="#cfd8e3" stroke="#3b2a20" stroke-width="2"/><path d="M76 66 L92 78" stroke="#e25545" stroke-width="9" stroke-linecap="round"/><path d="M76 66 L92 78" stroke="#3b2a20" stroke-width="12" stroke-linecap="round" opacity="0"/><path d="M89.5 75.6 L106.1 34.9 L113 28 L113.1 37.8 L96.5 78.4Z" fill="#e8eef7" stroke="#3b2a20" stroke-width="2.2" stroke-linejoin="round"/><path d="M86 72 L100 84" stroke="#ffd23f" stroke-width="4.5" stroke-linecap="round"/><path d="M90 81 L85 87" stroke="#7a4520" stroke-width="4.5" stroke-linecap="round"/><circle cx="92" cy="78" r="5.5" fill="#ffd9b5" stroke="#3b2a20" stroke-width="2"/><g transform="translate(20.6 -6) scale(1.23)"><circle cx="32" cy="37" r="15" fill="#ffd9b5" stroke="#3b2a20" stroke-width="2.5"/><circle cx="26.5" cy="38" r="2.2" fill="#3b2a20"/><circle cx="37.5" cy="38" r="2.2" fill="#3b2a20"/><path d="M28 44 Q32 47 36 44" fill="none" stroke="#3b2a20" stroke-width="2" stroke-linecap="round"/><ellipse cx="22" cy="43" rx="3" ry="1.8" fill="#ff9aa8" opacity=".7"/><ellipse cx="42" cy="43" rx="3" ry="1.8" fill="#ff9aa8" opacity=".7"/><path d="M16 34 C14 18 24 12 32 12 C42 12 50 18 48 34 L45 26 L40 30 L37 21 L31 29 L25 21 L21 30Z" fill="#7a4520" stroke="#3b2a20" stroke-width="2" stroke-linejoin="round"/><rect x="17" y="27" width="30" height="5" rx="2" fill="#e74c3c"/></g></g><text x="233" y="223" font-size="25" font-weight="800" text-anchor="middle" fill="#f5c542">Lv5</text></svg></div>
 <div class="stack">
 <p class="card line pop" style="--i:2"><b class="no">1</b><span>iPadで<br>「冒険の記録を見る」を おそう</span></p>
@@ -829,7 +847,7 @@ function show(i,s=0){
  $('qrView').replaceChildren();if(i===iQR)paintQR();
  gameSeen=i===iPlay||(isCast(i)&&gameSeen);if(isCast(i))$('veil').hidden=verified;
  for(const id in T)tDraw(id);
- plan();drawAvg();save();chips();return true}
+ plan();drawAvg();save();chips();if(i===iRec)oneFit();return true}
 function setStep(s){closeBoard();step=s;paintSteps();title();navAt=Date.now();
  $('prev').disabled=idx===0&&step===0;$('next').disabled=idx===N-1&&step===nSteps(idx)-1;drawAvg();save()}
 function go(d){
@@ -1023,7 +1041,7 @@ function applyGroup(){document.querySelectorAll('#campusGrid button').forEach(el
  const n=choice<0?-1:rooms[choice][2];
  document.querySelectorAll('[data-date]').forEach(e=>{e.textContent=n<0?'':dayOf(n).long+'（'+dayOf(n).w+'）';e.hidden=n<0});
  document.querySelectorAll('[data-term]').forEach(e=>{e.hidden=n>=0&&!e.dataset.term.split(',').includes(String(n))})}
-function clearConnection(){clearTimeout(verifyTimer);verified=false;gameSeen=false;lastPhase='';studentLink='';roomId='';link='';teacherWin=null;
+function clearConnection(){oneClear();clearTimeout(verifyTimer);verified=false;gameSeen=false;lastPhase='';studentLink='';roomId='';link='';teacherWin=null;
  $('launchTeacher').disabled=true;setLink('');setPhase('');$('qrView').replaceChildren();
  cast.removeAttribute('src');hideFrame('先生が じゅんびしているよ');$('setupBtn').textContent='校舎・QR設定';paintQR()}
 function setLink(t){document.querySelectorAll('.lkT').forEach(e=>{e.textContent=t})}
@@ -1079,6 +1097,43 @@ function paintQR(){$('qrRoom').textContent=choice<0?'クラスを かくにん':
  if(idx!==iQR)return;
  const code=qrcode(0,'M');code.addData(studentLink);code.make();q.innerHTML=code.createSvgTag({cellSize:8,margin:32,scalable:true})}
 
+/* ---- みんなの きょうの一問（結果発表の 全員カードを、つぎの 画面にも 残す。2026-12-24 制作 Claude） ----
+   みんなの画面（同じ オリジンの iframe）に 出た カードを その場で 読みとり、この ページの メモリーに だけ 置く。
+   名前は 保存（sessionStorage）も 送信も しない。部屋を かえた・接続を 解除した・つぎの 冒険が 始まった ときに 消す。
+   読みとれない とき（カードが 出ない・べつの オリジン）は 何も 変えない＝今までの 画面の まま。 */
+const ONE={cards:[],key:'',timer:0,until:0,busy:0};
+function oneStop(){clearInterval(ONE.timer);ONE.timer=0}
+function oneClear(){oneStop();ONE.cards=[];ONE.key='';const b=$('oneBox'),g=$('oneGrid'),d=$('oneDefs');if(g)g.replaceChildren();if(d)d.replaceChildren();if(b)b.hidden=true;pages[iRec].classList.remove('has-one')}
+function oneWatch(){ONE.until=Date.now()+120000;if(!ONE.timer)ONE.timer=setInterval(()=>{oneGrab();if(Date.now()>ONE.until)oneStop()},400);oneGrab()}
+function oneGrab(){try{
+ const d=cast.contentDocument,k=d&&d.querySelector('#q4-stage .k1');if(!k)return;
+ const list=[...k.children].map(el=>{const b=el.querySelector('b'),s=el.querySelector('span'),u=el.querySelector('use');
+  return{name:(b?b.textContent:'').trim().slice(0,24),line:(s?s.textContent:'').trim().slice(0,80),sym:u?String(u.getAttribute('href')||u.getAttribute('xlink:href')||'').replace(/^#/,''):''}}).filter(c=>c.name);
+ if(!list.length)return;
+ const key=JSON.stringify(list);if(key===ONE.key)return;
+ const syms={};list.forEach(c=>{if(c.sym&&!(c.sym in syms)){const y=d.getElementById(c.sym);syms[c.sym]=y&&y.localName==='symbol'?y:null}});
+ ONE.key=key;ONE.cards=list;onePaint(syms)
+}catch(_){}}
+function onePaint(syms){const NS='http://www.w3.org/2000/svg',defs=$('oneDefs'),g=$('oneGrid'),box=$('oneBox');if(!defs||!g||!box)return;
+ const OK=['path','circle','ellipse','polygon','polyline','rect','line','g'],ok={};defs.replaceChildren();
+ for(const id in syms){const y=syms[id];if(!y||!/^[\w-]{1,24}$/.test(id))continue;   // しょくぎょうの 絵：図形だけを 写す（スクリプト・リンク・イベントは 写さない）
+  const c=document.createElementNS(NS,'symbol');c.setAttribute('viewBox',y.getAttribute('viewBox')||'0 0 64 64');c.id='one-'+id;
+  const copy=(from,to)=>{[...from.children].forEach(n=>{if(!OK.includes(n.localName))return;const m=document.createElementNS(NS,n.localName);
+   [...n.attributes].forEach(a=>{if(!/^on|href|style|^id$|^class$/i.test(a.name)&&!/url\(|javascript:/i.test(a.value))m.setAttribute(a.name,a.value)});to.append(m);copy(n,m)})};
+  copy(y,c);defs.append(c);ok[id]=1}
+ g.replaceChildren(...ONE.cards.map(x=>{const el=document.createElement('div');el.className='oc';
+  if(x.sym&&ok[x.sym]){const sv=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');sv.setAttribute('viewBox','0 0 64 64');sv.setAttribute('aria-hidden','true');u.setAttribute('href','#one-'+x.sym);sv.append(u);el.append(sv)}else el.append(document.createElement('i'));
+  const b=document.createElement('b'),s=document.createElement('span');b.textContent=x.name;s.textContent=x.line;el.append(b,s);return el}));
+ box.hidden=false;pages[iRec].classList.add('has-one');oneFit()}
+function oneFit(){const g=$('oneGrid'),n=ONE.cards.length;if(!g||!n||ONE.busy)return;const W=g.clientWidth,H=g.clientHeight;if(!W||!H)return;
+ /* 字の 大きさ：列の 数を 1〜8 で ためし、全員の 名前と 一言が カードに おさまる いちばん 大きい 字に する（3行に なる 長い 一言でも 名前が 欠けない） */
+ ONE.busy=1;try{const els=[...g.children],fits=f=>els.every(el=>{const b=el.children[1],s=el.children[2];return b.offsetHeight+s.offsetHeight<=el.clientHeight-f*.45&&s.scrollWidth<=s.clientWidth+1});
+  let best=null;for(let c=1;c<=8&&(c<=n||c===1);c++){const r=Math.ceil(n/c);let f=Math.min(H/r/3.3,W/c/15.2,W/36);g.style.setProperty('--oc',c);
+   for(let i=0;i<48;i++){g.style.fontSize=f.toFixed(2)+'px';if(fits(f))break;f*=.96}
+   if(!best||f>best.f+.05)best={f,c}}
+  g.style.setProperty('--oc',best.c);g.style.fontSize=Math.max(8,best.f).toFixed(2)+'px'}finally{ONE.busy=0}}
+if(window.ResizeObserver)new ResizeObserver(()=>oneFit()).observe($('oneGrid'));else addEventListener('resize',oneFit);
+
 /* ---- みんなの画面（同じ iframe を、結果・冒険・決戦で使い続ける） ---- */
 addEventListener('message',e=>{const m=e.data;
  if(e.origin!==originQ||e.source!==cast.contentWindow||!m||m.type!=='sgq-day1'||!roomId||m.room!==roomId)return;
@@ -1089,8 +1144,8 @@ addEventListener('message',e=>{const m=e.data;
   note(lessonTitle(choice)+' ｜ '+DAY+'日目の教材を確認しました。先生用を開いてください。');finishHub();$('veil').hidden=true;paintQR();return}
  if(!verified)return;
  if(ph==='linked'){setLink('先生用 接続済み');note(lessonTitle(choice)+' ｜ 先生用と接続しました。投影画面に戻ってください。');return}
- if(ph==='diary'){if(isCast(idx)&&gameSeen){gameSeen=false;show(iRec)}return}
- if(['lobby','adv','raid','result'].includes(ph)){const was=lastPhase;setPhase(ph);
+ if(ph==='diary'){oneStop();if(isCast(idx)&&gameSeen){gameSeen=false;show(iRec)}return}
+ if(['lobby','adv','raid','result'].includes(ph)){const was=lastPhase;setPhase(ph);if(ph==='adv'&&was!=='adv')oneClear();if(ph==='result')oneWatch();
   if(isCast(idx)&&ph!=='lobby'){gameSeen=true;if(idx!==iPlay&&was==='lobby'&&['adv','raid'].includes(ph))show(iPlay)}}});
 $('intoGame').onclick=()=>{if(verified)show(iQR+1)};
 $('repeatQR').onclick=()=>show(iQR);
