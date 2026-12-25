@@ -353,6 +353,7 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 .late{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.2);text-align:center}
 .late svg{flex:0 1 calc(var(--u)*13);min-height:0;width:100%}
 .todo .no{font-size:1.05em}
+#pgPlay .strip .ms{font-size:calc(var(--u)*2.1)}
 </style>
 <style>
     .sgk-source{position:absolute;right:calc(var(--u)*1.55);top:calc(var(--u)*.8);color:#fff;font:600 calc(var(--u)*1.23)/1.6 "Yu Gothic",Meiryo,sans-serif;background:rgba(12,45,90,.74);border-radius:99px;padding:0 .78em;letter-spacing:.02em;pointer-events:none}
@@ -443,7 +444,7 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 <div class="g5" style="grid-template-columns:repeat(4,minmax(0,1fr))">
 <div class="card pop" style="--i:1"><b class="no" style="background:var(--c1)">1</b><svg viewBox="0 0 150 130" aria-hidden="true"><rect x="12" y="20" width="126" height="92" rx="6" fill="#fff" stroke="#0e2a52" stroke-width="5"/><path d="M12 50h126M12 81h126M54 20v92M96 20v92" stroke="#0e2a52" stroke-width="4"/><path d="M58 24h34v22H58zM100 24h34v22h-34z" fill="#bfe6ff"/><path d="M16 54h34v23H16zM16 85h34v23H16z" fill="#ffe28a"/><circle cx="75" cy="65.5" r="8" fill="none" stroke="#ff5a4e" stroke-width="5"/><circle cx="117" cy="96" r="8" fill="none" stroke="#ff5a4e" stroke-width="5"/></svg><h3>算数</h3><p>じょうけんを<br>せいりする</p></div>
 <div class="card pop" style="--i:2"><b class="no" style="background:var(--c2)">2</b><svg viewBox="0 0 160 130" aria-hidden="true"><g stroke="#0e2a52" stroke-width="5"><rect x="8" y="16" width="64" height="96" rx="8" fill="#fff"/><rect x="88" y="16" width="64" height="96" rx="8" fill="#fff"/></g><g font-size="50" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif"><text x="40" y="82" fill="#ff8a00">A</text><text x="120" y="82" fill="#8b5cf6">B</text></g></svg><h3>漢字</h3><p>AとB、どれくらい<br>おぼえている？</p></div>
-<div class="card pop" style="--i:3"><b class="no" style="background:var(--c3)">3</b><svg viewBox="0 0 150 116" aria-hidden="true"><use href="#ipad"/></svg><h3>伸学クエスト</h3><p>たしかめ 18問と<br>冒険</p></div>
+<div class="card pop" style="--i:3"><b class="no" style="background:var(--c3)">3</b><svg viewBox="0 0 150 116" aria-hidden="true"><use href="#ipad"/></svg><h3>伸学クエスト</h3><p>冒険と<br>たしかめクイズ</p></div>
 <div class="card pop" style="--i:4"><b class="no" style="background:var(--c4)">4</b><svg viewBox="0 0 150 130" aria-hidden="true"><use href="#diary" x="4" y="12" width="86" height="104"/><use href="#hero" x="82" y="44" width="62" height="72"/></svg><h3>ふり返り</h3><p>日記と<br>明日の 計画</p></div>
 </div>
 </section>
@@ -619,21 +620,21 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 </div>
 <div id="qrView"></div>
 </div>
-<div class="tools"><button type="button" class="teacher" data-config>クラスを設定</button><button type="button" class="primary" id="intoGame">入室を確認して、今日の たしかめへ</button></div>
+<div class="tools"><button type="button" class="teacher" data-config>クラスを設定</button><button type="button" class="primary" id="intoGame">入室を確認して、今日の 冒険へ</button></div>
 </section>
 
-<section class="pg" id="pgLab" data-t="たしかめ 18問" data-at="65" data-len="10">
-<div class="mast"><h2 class="h">たしかめ 18問</h2><span class="tag">1問 1回だけ</span></div>
-<div class="pick p2">
-<div class="card pop" style="--i:1;border-top:calc(var(--u)*.9) solid #ffc21f"><b class="no" style="background:#d99a00">1</b><svg viewBox="0 0 200 92" aria-hidden="true"><g fill="#ffd34d" stroke="#0e2a52" stroke-width="4"><rect x="28" y="4" width="24" height="24" rx="5"/><rect x="58" y="4" width="24" height="24" rx="5"/><rect x="88" y="4" width="24" height="24" rx="5"/><rect x="28" y="34" width="24" height="24" rx="5"/><rect x="58" y="34" width="24" height="24" rx="5"/><rect x="88" y="34" width="24" height="24" rx="5"/><rect x="28" y="64" width="24" height="24" rx="5"/><rect x="58" y="64" width="24" height="24" rx="5"/><rect x="88" y="64" width="24" height="24" rx="5"/></g><use href="#star" x="130" y="20" width="50" height="50"/></svg><h3>新しい 数字の 9問</h3></div>
-<div class="card pop" style="--i:2;border-top:calc(var(--u)*.9) solid #5b9ff5"><b class="no" style="background:#3d82dc">2</b><svg viewBox="0 0 200 92" aria-hidden="true"><g fill="#9cc8ff" stroke="#0e2a52" stroke-width="4"><rect x="58" y="4" width="24" height="24" rx="5"/><rect x="88" y="4" width="24" height="24" rx="5"/><rect x="118" y="4" width="24" height="24" rx="5"/><rect x="58" y="34" width="24" height="24" rx="5"/><rect x="88" y="34" width="24" height="24" rx="5"/><rect x="118" y="34" width="24" height="24" rx="5"/><rect x="58" y="64" width="24" height="24" rx="5"/><rect x="88" y="64" width="24" height="24" rx="5"/><rect x="118" y="64" width="24" height="24" rx="5"/></g></svg><h3>1日目と 同じ 9問</h3></div>
+<section class="pg" id="pgLab" data-t="クイズ説明・開始後すぐ→" data-at="65" data-len="0">
+<div class="mast"><h2 class="h">たしかめクイズ 15問</h2><span class="tag">理科と 社会　｜　1問 1回だけ</span></div>
+<div class="pick">
+<div class="card pop" style="--i:1;border-top:calc(var(--u)*.9) solid #067e76"><b class="no" style="background:#067e76">1</b><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#ipad" width="150" height="100"/></svg><h3>5問ずつ 3回</h3><p>冒険の とちゅうで<br>出るよ</p></div>
+<div class="card pop" style="--i:2;border-top:calc(var(--u)*.9) solid #1363af"><b class="no" style="background:#1363af">2</b><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#lens" width="150" height="100"/></svg><h3>同じ クイズ</h3><p>1日目・2日目と<br>同じ 15問だよ</p></div>
+<div class="card pop" style="--i:3;border-top:calc(var(--u)*.9) solid #7440ac"><b class="no" style="background:#7440ac">3</b><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#bulb" width="150" height="100"/></svg><h3>わすれたら</h3><p>「わからない」で OK！<br>○×も 解説も 出ないよ</p></div>
 </div>
-<div class="flow pop nx" style="--i:3"><span>ヒントは 出ないよ</span><span>○×も 出ないよ</span><span>自分の 力で 考えよう</span></div>
-<p class="gold pop" style="--i:4">正解は 明日！ 自分で 考えた ところまでで いいよ</p>
+<p class="gold pop" style="--i:4">おぼえて いたら 答えよう。答えは 口に 出さないでね。<br>けっかは 明日！</p>
 </section>
 
-<section class="pg screen" id="pgPlay" data-t="たしかめと 冒険" data-at="75" data-len="25" data-cast>
-<div class="strip"><div class="st"><b>3日目 じょうけん整理</b><span class="phT">みんなの画面</span></div><p class="ms"><span data-ph="lobby">先生の 合図を まとう。はじめは たしかめ 18問だよ</span><span data-ph="adv">iPadは とじないで。18問 おわったら 冒険へ！</span><span data-ph="raid">みんなで 魔王に いどもう！</span><span data-ph="result">けっか発表！　みんなに 大きな はく手</span></p><div class="lk lkT"></div></div>
+<section class="pg screen" id="pgPlay" data-t="冒険と 魔王決戦" data-at="65" data-len="35" data-cast>
+<div class="strip"><div class="st"><b>3日目 じょうけん整理</b><span class="phT">みんなの画面</span></div><p class="ms"><span data-ph="lobby">合図を まとう。冒険中に たしかめクイズが 3回 出るよ</span><span data-ph="adv">iPadは とじないで。クイズの あとは 冒険に もどろう！</span><span data-ph="raid">みんなで 魔王に いどもう！</span><span data-ph="result">けっか発表！　みんなに 大きな はく手</span></p><div class="lk lkT"></div></div>
 </section>
 
 <section class="pg" id="pgRec" data-t="完了かくにんと 冒険の きろく" data-at="100" data-len="5">
@@ -647,7 +648,7 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 <p class="card line pop" style="--i:4"><b class="no n2">2</b><span>レベルは いくつ 上がったかな？<br>あしたは、この つづきから！</span></p>
 </div>
 </div>
-<p class="gold pop" style="--i:5">数字が かわったとき、何を 思い出した？</p>
+<p class="gold pop" style="--i:5">たしかめクイズで、すぐ 思い出せたのは どんな 問題？</p>
 </section>
 
 <section class="pg" id="pgPeer" data-t="友だちの ノート" data-at="105" data-len="25">
