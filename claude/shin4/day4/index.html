@@ -753,6 +753,28 @@ dialog a{color:#1157af;text-decoration:underline;text-underline-offset:3px}
 <p id="avgMsg" role="status" style="color:#c5301f"></p>
 <div class="actions"><button type="button" class="primary" id="avgOk">グラフに入れる</button><button type="button" id="avgClear">消す</button></div>
 <p style="font-size:14px">入れたあとは「→」で A、B の順に棒が出ます。数字はこの画面だけで使い、送信しません。</p></dialog>
+<style>
+/* 冒険スタートを スライドから 押す（2026-12-27） */
+#advGo{position:fixed;right:max(12px,calc(var(--u)*1.5));bottom:calc(var(--advb,56px) + max(10px,calc(var(--u)*1.1)));z-index:29;padding:.5em 1.05em;border-radius:999px;border:max(3px,calc(var(--u)*.3)) solid #fff;background:#cf4139;color:#fff;font:900 max(18px,calc(var(--u)*2.35))/1.2 var(--ft);box-shadow:0 max(4px,calc(var(--u)*.35)) 0 #8f241d,0 .5em 1.1em #00224e66;cursor:pointer;white-space:nowrap}
+#advGo::before{content:"▶";margin-right:.4em;font-size:.8em}
+#advGo:hover{background:#b9342c}#advGo:active{transform:translateY(3px)}#advGo:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+#advGo[hidden],#advTea[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){#advGo{animation:advp 1.9s ease-in-out infinite}@keyframes advp{50%{box-shadow:0 max(4px,calc(var(--u)*.35)) 0 #8f241d,0 0 0 max(6px,calc(var(--u)*.7)) #ffd34d99}}}
+#pgLab .gold{position:relative;left:calc(var(--u)*-10)}
+#advAsk{text-align:center;width:min(94vw,max(760px,calc(var(--u)*60)))}#advAsk h2{margin:4px 0 6px;font:900 max(26px,calc(var(--u)*3.3))/1.35 var(--ft)}
+#advN{margin:6px 0;font:800 max(22px,calc(var(--u)*2.7))/1.35 var(--ft)}#advN b{font-size:2.3em;line-height:1.1;color:#cf4139;margin:0 .12em;vertical-align:-.12em}
+#advP{margin:4px 0;font-weight:800;font-size:max(17px,calc(var(--u)*1.9))}#advM{margin:12px auto 14px;max-width:40em;color:var(--sub,#4d6385);font-size:max(14px,calc(var(--u)*1.35))}
+#advAsk .actions{justify-content:center;gap:1em}#advAsk .actions button{flex:0 1 auto;padding:.6em 1.5em}#advAsk #advYes{font-size:max(20px,calc(var(--u)*2.4));font-family:var(--ft);font-weight:900}#advAsk #advYes:disabled{opacity:.45;cursor:default}#advAsk #advNo,#advAsk #advTea{font-size:max(16px,calc(var(--u)*1.7))}
+</style>
+<dialog id="advAsk" aria-labelledby="advT">
+<h2 id="advT">冒険を はじめるよ！</h2>
+<p id="advN"></p>
+<p id="advP"></p>
+<p id="advM" role="status" aria-live="polite"></p>
+<div class="actions"><button type="button" id="advNo">まだ</button><button type="button" id="advTea" hidden>先生用の窓へ</button><button type="button" class="primary" id="advYes">▶ スタート！</button></div>
+</dialog>
+<button type="button" id="advGo" aria-haspopup="dialog" hidden>冒険スタート</button>
+
 <div id="bar">
 <button type="button" id="prev">戻る</button>
 <button type="button" title="進行表を開く" id="pgno">1</button>
@@ -1152,6 +1174,54 @@ addEventListener('message',e=>{const m=e.data;
  if(ph==='diary'){oneStop();if(isCast(idx)&&gameSeen&&show(iRec))gameSeen=false;return}
  if(['lobby','adv','raid','result'].includes(ph)){const was=lastPhase;setPhase(ph);if(ph==='adv'&&was!=='adv')oneClear();if(ph==='result')oneWatch();
   if(isCast(idx)&&ph!=='lobby'){gameSeen=true;if(idx!==iPlay&&['adv','raid','result'].includes(ph))show(iPlay)}}});
+/* ---- 冒険スタートを スライドから 押す（2026-12-27 制作 Claude） ----
+   手元の 先生用の 窓（この ページが 開いた、同じ オリジンの 窓）の「冒険スタート」→「はい」を、かわりに 押すだけ。
+   分数・自動の 決戦・自動の 発表は、先生用で 押した ときと 同じ。PIN・名前・点は 読まない（人数と 進みぐあいだけ）。
+   先生用の 窓が ない・PINが まだ・通信が 切れて いる ときは、理由を 出して 何も 押さない。もう 始まって いたら 押し直さない。
+   先生用の 窓で 始めた ときも、今までどおり 動く。 */
+const ADV={busy:false,ph:'',kick:0,bad:0,ok:0,bar:0},advDlg=$('advAsk'),advBtn=$('advGo');
+const advDay=DAY,advPh=()=>lastPhase,advHere=()=>idx===iPlay||(idx===iPlay-1&&(DAY!==4||step===nSteps(idx)-1)),advBefore=()=>idx===iPlay-1&&!isCast(idx);
+function advMove(){if(idx===iPlay)return;for(const id in T){const t=T[id];if(t.run){t.left=tLeft(t);t.run=false}}show(iPlay)}
+function advInfo(kick){try{const w=teacherWin;if(!w||w.closed)return{s:'none'};
+ const q=new URLSearchParams(w.location.search);if(w.location.origin!==originQ||q.get('t')!=='1'||q.get('r')!==roomId)return{s:'login'};
+ const v=w.eval("(()=>{try{const b=TN.bd;return JSON.stringify({p:!!TEACHER_PIN,h:b&&b.phase||'',n:b&&b.players?b.players.length:-1,a:+TN.adv||0,r:+TN.raid||0,x:!!TN.xs,k:TN.okAt?Date.now()-TN.okAt:1e9,e:!!TN.err})}catch(e){return ''}})()"),o=v?JSON.parse(v):null;
+ if(!o||!o.p)return{s:'login'};
+ if(kick)w.eval("try{if(TUI.tab!=='live'){const t=document.querySelector('[data-act=\"tTab\"][data-v=\"live\"]');if(t)t.click()}pollBoard()}catch(e){}");
+ return Object.assign({s:'ok',w},o)}catch(_){return{s:'none'}}}
+function advFill(){if(ADV.busy)return;const now=Date.now(),kick=now-ADV.kick>2500;if(kick)ADV.kick=now;
+ const i=advInfo(kick),on=i.s==='ok',live=on&&i.k<12000&&!i.e,ready=live&&i.h==='lobby'&&i.n>0&&!(advDay===4&&i.x);
+ $('advN').innerHTML=on&&i.n>=0?'いま<b>'+Number(i.n)+'</b>人 入っているよ':'';$('advP').textContent=on&&i.a?'冒険 '+i.a+'分 → 魔王決戦 '+i.r+'分':'';
+ const m=now<ADV.bad?'先生へ：始められませんでした。先生用の窓の 表示と 通信を 確かめて、もう一度 押してください。'
+  :i.s==='none'?'先生へ：先生用の窓が ありません。「先生用の窓へ」で開き、PINを 入れてください。別のPCで 開いているときは、そちらの「冒険スタート」を 押します。'
+  :i.s==='login'?'先生へ：先生用の窓で PINを 入れて、「ライブ進行」を 出してください。'
+  :!live?'先生用の窓の 返事を 待っています…'
+  :i.h!=='lobby'?'もう 始まっています。'
+  :advDay===4&&i.x?'先生へ：先生用で「けっかを しまう」を 押すと、スタートできます。'
+  :!i.n?'まだ だれも 入っていません。入室を 待ってね。'
+  :'先生へ：出席の 人数と 合っていたら、スタート！ を 1回 押してください。';
+ if($('advM').textContent!==m)$('advM').textContent=m;$('advYes').disabled=!ready;$('advTea').hidden=on}
+function advOpen(){advBtn.blur();if(!verified){configure();return}ADV.kick=0;ADV.bad=0;$('advNo').disabled=false;advFill();if(!advDlg.open)advDlg.showModal();$('advNo').focus()}
+async function advStart(){if(ADV.busy)return;ADV.busy=true;$('advYes').disabled=$('advNo').disabled=true;$('advM').textContent='はじめています…';
+ const z=ms=>new Promise(r=>setTimeout(r,ms)),t0=Date.now(),go=h=>h==='adv'||h==='raid';let on=false,i=advInfo(true);
+ try{for(let n=0;n<26&&i.s==='ok'&&i.k>Date.now()-t0;n++){await z(150);i=advInfo()} // いまの 様子を 取り直してから（ほかの 窓で もう 始まって いたら 押さない）
+  if(i.s==='ok'&&go(i.h))on=true;
+  else if(i.s==='ok'&&i.h==='lobby'&&i.k<12000&&!i.e){const d=i.w.document,q=s=>d.querySelector(s),till=async s=>{for(let n=0;n<14&&!q(s);n++)await z(150);return q(s)};
+   const a=await till('[data-act="tAdv"]');if(a){a.click();const y=await till('.overlay [data-act="tAdvYes"]');
+    if(y){y.click();for(let n=0;n<44&&!on;n++){await z(300);on=go(advInfo(n%6===5).h)||go(advPh())}}}}}catch(_){}
+ ADV.busy=false;$('advNo').disabled=false;
+ if(on){ADV.ok=Date.now();if(advDlg.open)advDlg.close();advMove();toast('冒険スタート！')}else{ADV.bad=Date.now()+9000;ADV.kick=0;advFill()}}
+function advPaint(){const ph=advPh(),was=ADV.ph,h=Math.max($('bar').offsetHeight,48);ADV.ph=ph;
+ if(h!==ADV.bar){ADV.bar=h;document.documentElement.style.setProperty('--advb',h+'px')}
+ const idle=verified&&(ph===''||ph==='lobby');
+ if(!ADV.busy&&verified&&ph==='adv'&&ph!==was&&advBefore())advMove(); // 先生用の 窓で 始めた ときも、説明の 画面から 冒険の 画面へ
+ const hide=!idle||ADV.busy||!advHere()||Date.now()-ADV.ok<20000; // 始めた あと、投影の 表示が 追いつくまで 出さない
+ if(advBtn.hidden!==hide)advBtn.hidden=hide;
+ if(advDlg.open&&!ADV.busy){if(!idle){advDlg.close();if(ph==='adv'||ph==='raid')advMove()}else advFill()}}
+advBtn.onclick=advOpen;$('advNo').onclick=()=>advDlg.close();$('advYes').onclick=advStart;
+$('advTea').onclick=()=>{$('launchTeacher').click();ADV.kick=0};
+advDlg.addEventListener('keydown',e=>e.stopPropagation());advDlg.addEventListener('cancel',e=>{if(ADV.busy)e.preventDefault()});
+setInterval(advPaint,250);
+
 $('intoGame').onclick=()=>{if(verified)show(iQR+1)};
 $('repeatQR').onclick=()=>show(iQR);
 $('rejoin').onclick=()=>{if(!verified){configure();return}if(!two('again','もう一度で みんなの画面だけを 読み直します'))return;hideFrame('つなぎ直しているよ');cast.src=monURL()};
